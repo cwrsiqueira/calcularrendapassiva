@@ -5,6 +5,7 @@
 | Ambiente | Onde | URL | Como publica |
 | --- | --- | --- | --- |
 | Produção | Vercel | https://calcularrendapassiva.com | push no `master` → Vercel roda `npm install && npm run build` → publica `dist/` + `api/` |
+| DNS | Hostinger (ns1/ns2.dns-parking.com) | — | `@` A `216.198.79.1` e `www` CNAME `12b11c2f4965aaac.vercel-dns-016.com` (Vercel). Sem AAAA. O plano Hostinger ainda tem um site antigo com o mesmo domínio: **não ligar CDN nele**, isso sobrescreve esses registros (incidente de 2026-12-10). |
 | Dev | local | `http://localhost:8765` | `npm run build` e `npm run local` (links sem .html como na Vercel; a API não roda assim; para ela, `vercel dev`) |
 
 `www.` redireciona para o domínio sem `www` (`vercel.json`).

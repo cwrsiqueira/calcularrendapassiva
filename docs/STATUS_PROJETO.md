@@ -1,15 +1,18 @@
 # Status do projeto
 
-Última atualização: 2026-11-16
+Última atualização: 2026-12-10
 
 <!-- Curto e datado. O git manda: se este arquivo divergir do git, o git está certo. Detalhe estratégico no CLAUDE.md. -->
 
 ## Onde estamos
 
-- Em produção: sim — https://calcularrendapassiva.com — último deploy de código: `fac0cf0` (SEO EN, out/2026)
+- Em produção: sim — https://calcularrendapassiva.com — último deploy de código: `fee8061` (robô das taxas, 16/11/2026)
 - Fase atual: máquina de vendas — Fases 1 e 2 concluídas (falta 2.4 pixel Meta); Fase 3 (conteúdo SEO) em andamento. Ver checklist no `CLAUDE.md`.
 
 ## Feito recentemente
+
+- 2026-12-10: **incidente** — site com aviso "conexão não é particular": o CDN da Hostinger, ligado no site antigo do plano, trocou o DNS para fora da Vercel. CDN desligado e DNS restaurado (registro em `docs/SEGURANCA.md`, DNS correto em `docs/DEPLOY.md`).
+- 2026-12-10: kit de contexto atualizado para 1.5.0 (Como conversar, pedido grande em etapas, backup e ponto de volta, lacunas com situação).
 
 - 2026-11-16: robô das taxas corrigido — falhou em 12/11 porque o BLS marcou out/2025 com "-" (CPI virava NaN); agora recua para o último mês comparável (teste novo). Taxas de 12/11 publicadas à mão (IPCA 4,63%, Focus 4,98%, Tesouro IPCA+ 7,45%, T-bill 4,22%) e páginas regeneradas.
 
@@ -28,15 +31,16 @@
 | Prioridade | Item | Depende de |
 | --- | --- | --- |
 | P1 | Concluir "Etapas para receber pagamentos" no AdSense | Carlos |
+| P2 | Remover da Hostinger o site antigo `calcularrendapassiva.com` (sobra da hospedagem antiga; foi a origem do incidente de 10/12) | Carlos confirmar |
 | P2 | 2.4 Pixel do Meta | ID do pixel (Carlos) |
 | P2 | Despublicar `calcularrendapassiva.lovable.app`; importar site no Bing Webmaster | Carlos |
 | P3 | Aviso LGPD no formulário; headers de segurança | nada |
-| P2 | Rodar o robô das taxas uma vez à mão e conferir que a Vercel publica o commit do robô | Carlos (após publicar) |
+| P2 | Conferir em 13/12 (GitHub → Actions) que o robô das taxas de 12/12 publicou | nada |
 | P3 | Fase 3: artigos 3.1–3.3 e landing `/app` | nada |
 
 ## Próximo passo
 
-Publicar o robô, rodá-lo uma vez à mão e acompanhar 2–3 semanas o layout novo (GA4: `resultado_gerado` por `modo`/`produto`; Search Console da home).
+Conferir no Search Console se o incidente de 10/12 gerou erros de rastreamento; conferir o robô de 12/12; seguir para a Fase 3 (artigos 3.1–3.3).
 
 ## Decisões em aberto
 

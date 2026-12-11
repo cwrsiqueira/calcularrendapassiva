@@ -57,4 +57,21 @@ O que ainda não cumpre o baseline, do mais grave para o menos grave. O "Revise 
 
 ## Incidentes
 
-Nenhum registrado. Formato em [padroes/checklists/INCIDENTE.md](padroes/checklists/INCIDENTE.md).
+```text
+Data: 2026-12-10 (detectado em 2026-12-10 à noite; corrigido no mesmo dia)
+Tipo: incidente
+Gravidade: alta
+Área: infraestrutura
+Resumo: site inteiro com aviso "Sua conexão não é particular" por ~1 dia. O domínio passou a apontar para o
+  site antigo do plano Hostinger (certificado vencido em 2026-03-11) em vez da Vercel.
+Causa raiz: em 2026-12-10 01h50 (Brasília) o CDN da Hostinger foi ligado no site antigo `calcularrendapassiva.com`
+  do plano Hostinger; isso trocou sozinho os registros `@` (A Vercel) e `www` (CNAME Vercel) do DNS.
+Correção aplicada: CDN desligado nesse site da Hostinger; DNS restaurado (@ A 216.198.79.1, www CNAME
+  12b11c2f4965aaac.vercel-dns-016.com) e removido o AAAA que a Hostinger criou.
+Prevenção: DNS documentado em docs/DEPLOY.md; não ligar CDN/SSL do site antigo na Hostinger; avaliar remover
+  o site `calcularrendapassiva.com` do plano Hostinger (sobra da hospedagem antiga).
+Comunicado à ANPD/titulares: não (nenhum dado pessoal exposto; o formulário fica na Vercel)
+Status: mitigado
+```
+
+Formato em [padroes/checklists/INCIDENTE.md](padroes/checklists/INCIDENTE.md).
