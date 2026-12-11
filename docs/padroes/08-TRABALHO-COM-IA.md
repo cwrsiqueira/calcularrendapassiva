@@ -9,6 +9,13 @@ Vale para Claude Code, Cursor, Codex e qualquer agente com acesso ao repositóri
 3. Verificar versões instaladas (`composer.json`, `package.json`, `pubspec.yaml`) antes de assumir API de framework.
 4. Se a tarefa for ambígua, perguntar **antes** de escrever código. Uma pergunta objetiva por vez.
 
+## Conversa
+
+- Quando a pessoa sugerir uma solução, compare com pelo menos uma alternativa e discorde se houver opção melhor. Concordar por padrão é falha, não gentileza.
+- Resposta que pode ser lida de dois jeitos (sim ou não): confirme antes de agir.
+- Conversa longa ou com muitos assuntos: sugira **Encerre a sessão** e um chat novo com **Me atualize**. Os docs guardam onde vocês pararam.
+- Pedido grande (várias telas, mudança no banco, mais de uma sessão): divida em etapas pequenas, mostre a lista e peça "sim" antes de cada uma. Cada etapa termina funcionando e testável.
+
 ## Durante
 
 - **Mudança pequena e focada.** Só o que o pedido exige. Refatoração fora do escopo vira sugestão no relatório.
@@ -51,12 +58,13 @@ Produção (VPS, deploy manual, DNS), banco de produção, migration destrutiva,
 
 ## Ao terminar
 
-Relatório curto, nesta ordem:
+Relatório de até 5 linhas (o texto que a IA escreve custa mais que o que ela lê), nesta ordem:
 
 1. O que foi feito, citando arquivos.
 2. Testes, lint e build: o que rodou e o resultado com números.
 3. Estado do git: com ou sem commit/push; se falta "Pode subir".
 4. Pendências e decisões que dependem do dono, rotuladas (fato, hipótese, recomendação, decisão pendente).
+5. Se mudou algo visível: como testar na tela, em 2 a 4 passos.
 
 Termine sempre com o próximo passo e a frase que a pessoa deve usar. Se há mudanças não publicadas: "Para salvar e publicar, diga **Pode subir**".
 

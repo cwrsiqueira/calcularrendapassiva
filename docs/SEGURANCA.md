@@ -41,13 +41,15 @@ O site não tem login: tudo é público.
 | Dependências: lockfile + audit | parcial | `package-lock.json`; `npm audit` = 0 vulnerabilidades (2026-11-06); sem CI |
 | LGPD: termos, exclusão, retenção | parcial | página de termos existe; formulário não avisa a finalidade nem linka a política |
 
-## Lacunas conhecidas (backlog)
+## Lacunas conhecidas
 
-| Prioridade | Item | Risco |
-| --- | --- | --- |
-| P3 | Limite por IP do `/api/subscribe` é por instância; robô que forja `Origin` e troca de IP ainda passa | se o abuso aparecer: Cloudflare Turnstile ou confirmação dupla (double opt-in) no Brevo |
-| P3 | Formulário sem aviso de finalidade/política (LGPD) | exigência legal de transparência na coleta |
-| P3 | Headers de segurança ausentes (nosniff, frame-ancestors, Referrer-Policy) | site pode ser embutido em outro (clickjacking) |
+O que ainda não cumpre o baseline, do mais grave para o menos grave. O "Revise a segurança" anota aqui. Corrigiu: não apague, marque a situação.
+
+| Prioridade | Item | Risco | Situação |
+| --- | --- | --- | --- |
+| P3 | Limite por IP do `/api/subscribe` é por instância; robô que forja `Origin` e troca de IP ainda passa | se o abuso aparecer: Cloudflare Turnstile ou confirmação dupla (double opt-in) no Brevo | aberta desde 2026-11-06 |
+| P3 | Formulário sem aviso de finalidade/política (LGPD) | exigência legal de transparência na coleta | aberta desde 2026-11-06 |
+| P3 | Headers de segurança ausentes (nosniff, frame-ancestors, Referrer-Policy) | site pode ser embutido em outro (clickjacking) | aberta desde 2026-11-06 |
 
 ## Testes de abuso existentes
 

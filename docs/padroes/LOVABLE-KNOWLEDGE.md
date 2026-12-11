@@ -26,8 +26,4 @@ SIMPLICIDADE E UI
 - shadcn/ui + Tailwind, tema claro, uma cor de destaque, texto ≥ 16 px, contraste AA, alvo de toque ≥ 44 px, celular primeiro.
 - Toda tela com estados de carregando, vazio e erro. Erro de formulário ao lado do campo.
 - Nada de número, selo ou depoimento inventado.
-
-DIVISÃO DE TRABALHO
-- Regras de cálculo e integrações críticas ficam em src/lib/ e são mantidas por Git (Claude Code), com testes. Não reescreva esses arquivos.
-- Pedidos para a IA externa vão em docs/handoff/para-externo.md.
 ```

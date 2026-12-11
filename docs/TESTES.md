@@ -28,11 +28,15 @@ CI: só no robô mensal das taxas (roda `npm test` antes de publicar). Nas mudan
 | `api/subscribe.js`: e-mail inválido ⇒ 400; método ≠ POST ⇒ 405; `lang=en` ⇒ lista 12; origem de fora ⇒ 403; campo-isca; limite por IP ⇒ 429 | `tests/subscribe.test.js` |
 | `dist/` não contém `docs/`, `scripts/`, `.env*`, `CLAUDE.md`, `AGENTS.md` | — |
 
-## Fluxos manuais (conferir após mudanças grandes)
+## Como testar na tela
 
-1. Home → cada uma das 4 perguntas → Calcular → o card vira → `/results` mostra frase, valores, card e gráfico.
-2. Formulário de e-mail → mensagem de sucesso → contato aparece na lista do Brevo.
-3. Página `/en/` → mesmo fluxo em inglês.
+Roteiro curto para conferir à mão o que importa, sem saber programar (rode `npm run local` ou use o site no ar). O "Pode subir" acrescenta um item a cada funcionalidade nova.
+
+| Funcionalidade | Passos | Resultado esperado |
+| --- | --- | --- |
+| Calculadora PT | Home → escolher cada uma das 4 perguntas → Calcular | o card vira e `/results` mostra frase, valores, card e gráfico |
+| Captura de e-mail | preencher o formulário com e-mail próprio → enviar | mensagem de sucesso; contato aparece na lista do Brevo |
+| Calculadora EN | abrir `/en/` → mesmo fluxo em inglês | resultado em inglês, com valores em dólar |
 
 ## Convenções
 

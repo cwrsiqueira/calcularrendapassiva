@@ -4,6 +4,32 @@
 
 Este arquivo vale para todo projeto. O `docs/SEGURANCA.md` de cada projeto diz **como** ele cumpre cada item, o que ainda falta e o que é específico dele. Regras por stack em [03-SEGURANCA-POR-STACK.md](03-SEGURANCA-POR-STACK.md). IA no produto em [05-IA-NO-PRODUTO.md](05-IA-NO-PRODUTO.md).
 
+**Leia só a seção do assunto.** Índice:
+
+| § | Assunto | Leia quando |
+| --- | --- | --- |
+| 0 | Confiança zero no cliente | primeira vez no projeto |
+| 1 | Quatro perguntas antes de cada feature | feature nova |
+| 2 | Autorização e acesso | permissão, dono do registro, multiempresa |
+| 3 | Entrada, validação e injeção | formulário, busca, filtro, SQL |
+| 4 | Autenticação e sessão | login, senha, sessão, 2FA |
+| 5 | Segredos e o que vai para o cliente | chave, `.env`, variável pública |
+| 6 | Dinheiro e fluxos sensíveis | preço, pagamento, saldo, cupom |
+| 7 | Arquivos e uploads | upload, download |
+| 8 | Configuração e headers | servidor, CORS, CSP, debug |
+| 9 | Cadeia de suprimentos | dependência nova |
+| 10 | Integridade de dados e software | webhook, importação, deploy |
+| 11 | Exceções e falhas | tratamento de erro |
+| 12 | Logs e alertas | log, monitoramento |
+| 13 | Abuso e consumo de recursos | rate limit, envio de e-mail/WhatsApp, IA |
+| 14 | Chamadas para fora (SSRF) | buscar URL, API de terceiros |
+| 15 | Inventário | rotas, versões de API |
+| 16 | Navegador | HTML, cookies, armazenamento local |
+| 17 | Mobile | app |
+| 18 | Dados pessoais (LGPD) | CPF, contato, exclusão, retenção |
+| 19 | Backup e ponto de volta | migração, mudança no banco, publicação grande |
+| 20 | Testes de segurança obrigatórios | todo teste de mudança sensível |
+
 ## 0. Regra de ouro: confiança zero no cliente
 
 Nada que vem de fora é confiável: corpo, query, URL, rota, header, cookie não assinado, ID, valor monetário, quantidade, papel do usuário, nome de arquivo, MIME declarado, webhook, CSV, OCR, resposta de API externa, saída de LLM.
@@ -217,34 +243,16 @@ SSRF agora faz parte de A01:2025.
 - Dado de desenvolvimento é sintético (Faker `pt_BR`). Arquivo real de cliente nunca entra no repositório, em fixture, seed ou print.
 - **Incidente:** a Resolução CD/ANPD 15/2024 dá **3 dias úteis** para comunicar a ANPD (em dobro para agente de pequeno porte) quando houver risco ou dano relevante aos titulares, e pede comunicação aos titulares sem demora injustificada. Todo incidente é registrado internamente, mesmo sem comunicação. Roteiro em [checklists/INCIDENTE.md](checklists/INCIDENTE.md).
 
-## 19. Backup e recuperação
+## 19. Backup e ponto de volta
 
 - Backup automático do banco e dos arquivos, fora do servidor de produção, criptografado.
 - Restauração testada de tempos em tempos (um backup nunca restaurado não é backup).
-- Antes de migration destrutiva: backup e plano de volta escritos.
+- Antes de publicar uma mudança que mexe no banco com dados reais (migration, importação, correção em massa): backup feito agora e caminho de volta escrito. Sem backup, não publica.
+- Antes de uma entrega grande: marcação no Git (`git tag antes-<assunto>-<AAAA-MM-DD>`) para voltar o código, e migration que só acrescenta (coluna nova em vez de apagar ou renomear).
+- A pessoa sempre sabe como voltar: onde está o backup, o comando de restaurar e a marcação. Isso fica no `docs/DEPLOY.md`.
 
 ## 20. Testes de segurança obrigatórios
 
 Não basta o caminho feliz. Cada mudança sensível leva **casos de abuso**: IDOR (usuário A no recurso de B), papel no payload, valor adulterado, webhook sem assinatura, sem sessão, sessão expirada, entrada malformada, arquivo forjado, rate limit estourado, vazamento entre empresas, requisições paralelas. Catálogo em [07-TESTES.md](07-TESTES.md#testes-de-abuso).
 
-## Mapa das referências
-
-| Referência | Onde está neste arquivo |
-| --- | --- |
-| A01:2025 Broken Access Control (inclui SSRF) | §2, §14 |
-| A02:2025 Security Misconfiguration | §8 |
-| A03:2025 Software Supply Chain Failures | §9 |
-| A04:2025 Cryptographic Failures | §4, §5 |
-| A05:2025 Injection | §3 |
-| A06:2025 Insecure Design | §1, §6 |
-| A07:2025 Authentication Failures | §4 |
-| A08:2025 Software or Data Integrity Failures | §6, §10 |
-| A09:2025 Logging & Alerting Failures | §12 |
-| A10:2025 Mishandling of Exceptional Conditions | §11 |
-| API Security Top 10 2023 (API1–API10) | §2, §4, §6, §8, §13, §14, §15 |
-| LLM Top 10 2025 e Agentic Top 10 2026 | [05-IA-NO-PRODUTO.md](05-IA-NO-PRODUTO.md) |
-| MASVS (mobile) | §17 |
-| NIST SP 800-63B rev. 4 | §4 |
-| LGPD / Resolução CD/ANPD 15/2024 | §18 |
-
-Para uma verificação mais funda (auditoria, cliente grande), use o OWASP ASVS 5.0 como checklist completo.
+O mapa das referências (OWASP, API, LLM, MASVS, NIST e LGPD) por seção fica no `FONTES.md` do kit. Para uma verificação mais funda (auditoria, cliente grande), use o OWASP ASVS 5.0 como checklist completo.

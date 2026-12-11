@@ -57,7 +57,11 @@ Painel da Vercel → Deployments → escolher o deploy anterior → "Promote to 
 4. Revogar a antiga no Brevo.
 5. Registrar a data em `docs/SEGURANCA.md`.
 
-## Backup
+## Backup e ponto de volta
 
 - Código: GitHub (`cwrsiqueira/calcularrendapassiva`). Contatos: ficam no Brevo (exportar CSV de vez em quando).
+- O site não tem banco de dados; o único dado real são os contatos do Brevo (listas 11 PT e 12 EN).
+- Fazer um backup agora: Brevo → Contatos → selecionar as listas 11 e 12 → Exportar (CSV). Guardar fora do repositório.
+- Restaurar um backup: Brevo → Contatos → Importar contatos → enviar o CSV para a lista original.
 - Última restauração testada: nunca.
+- Antes de mexer nos contatos (importação, limpeza): exportar agora. Antes de entrega grande: `git tag antes-<assunto>-<AAAA-MM-DD>` e `git push origin <tag>`. Voltar o código: "Promote to Production" do deploy anterior na Vercel (ver "Voltar versão") e depois `git revert` do commit.

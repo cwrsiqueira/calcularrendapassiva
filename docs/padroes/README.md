@@ -1,6 +1,8 @@
 # Padrões comuns
 
-Cópia do kit de contexto. **Não edite aqui**: mude no kit e reaplique (`aplicar-kit.ps1 -SoPadroes`). Regra só deste projeto vai no `AGENTS.md` ou em `docs/SEGURANCA.md`.
+Cópia do kit de contexto. **Não edite aqui**: a atualização do kit troca esta pasta inteira. Regra só deste projeto vai no `AGENTS.md` ou em `docs/SEGURANCA.md`.
+
+Para atualizar: copie o kit novo para dentro do projeto e peça à IA "Procure o arquivo INSTALAR.md do kit de contexto neste projeto e siga as instruções". Ela percebe que o kit já está instalado e só atualiza.
 
 | Arquivo | Leia antes de |
 | --- | --- |

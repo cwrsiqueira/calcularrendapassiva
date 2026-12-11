@@ -36,7 +36,7 @@ Antes de qualquer commit: `npm test && npm run build` + checagem de sintaxe dos 
 | Antes de mexer em | Leia |
 | --- | --- |
 | qualquer coisa (primeira vez) | [docs/padroes/01-PRINCIPIOS.md](docs/padroes/01-PRINCIPIOS.md) e [CLAUDE.md](CLAUDE.md) |
-| `api/`, formulário de e-mail, dado pessoal, header, arquivo novo na raiz | [docs/SEGURANCA.md](docs/SEGURANCA.md) e [docs/padroes/02-SEGURANCA.md](docs/padroes/02-SEGURANCA.md) |
+| `api/`, formulário de e-mail, dado pessoal, header, arquivo novo na raiz | [docs/SEGURANCA.md](docs/SEGURANCA.md) e só a seção do assunto em [docs/padroes/02-SEGURANCA.md](docs/padroes/02-SEGURANCA.md) (índice no topo) |
 | detalhes da stack | [docs/padroes/03-SEGURANCA-POR-STACK.md](docs/padroes/03-SEGURANCA-POR-STACK.md) (seção "PHP puro / site estático" e "Integrações comuns") |
 | endpoint, integração | [docs/padroes/04-API.md](docs/padroes/04-API.md) |
 | tela, componente, texto da interface, anúncio | [docs/DESIGN.md](docs/DESIGN.md) e [docs/padroes/06-UI-UX.md](docs/padroes/06-UI-UX.md) |
@@ -57,6 +57,12 @@ Antes de qualquer commit: `npm test && npm run build` + checagem de sintaxe dos 
 7. **Cache:** `.js`/`.css` são `immutable` — ao alterar um, subir o `?v=AAAAMMDD` em todas as referências dos HTML.
 8. **Taxas e páginas programáticas são atualizadas por robô** (`.github/workflows/atualizar-taxas.yml`, todo dia 12, commits de `github-actions[bot]`): antes de commitar, `git pull --rebase`. **Páginas programáticas são geradas:** não editar à mão os HTML que `scripts/paginas.js` / `scripts/paginas-en.js` produzem; mudar template ou `scripts/taxas.json` e rodar `npm run paginas`.
 9. **Preço do PRO é R$19,90, pagamento único** — não questionar. Não pular fases do checklist do `CLAUDE.md`.
+
+## Como conversar
+
+- **Discorde quando houver opção melhor.** Quando a pessoa sugerir uma solução, compare com pelo menos uma alternativa e diga com clareza se a dela não for a melhor, e por quê. Não concorde só para agradar.
+- **Resposta ambígua, confirme antes de agir.** Se a resposta puder ser lida de dois jeitos (ex.: "Não vamos por outro caminho"), pergunte qual era a intenção antes de fazer qualquer coisa.
+- **Conversa longa, sugira recomeçar.** Quando a conversa estiver longa ou misturando assuntos, sugira dizer **Encerre a sessão** e continuar num chat novo com **Me atualize**.
 
 ## Pare e pergunte quando
 
@@ -81,7 +87,9 @@ Antes de qualquer commit: `npm test && npm run build` + checagem de sintaxe dos 
 
 ## Conduzir a pessoa
 
-Ao terminar cada tarefa, diga em uma linha o próximo passo e a frase que a pessoa deve usar (ex.: "Para salvar e publicar, diga **Pode subir**"). Antes de qualquer ação com efeito fora do computador (commit, push, deploy, apagar), explique em uma frase e pergunte com resposta **sim** ou **não**.
+- **Pedido grande** (várias páginas, mudança no cálculo ou nas taxas, mais de uma sessão): divida em etapas pequenas, mostre a lista e peça **sim** antes de cada uma.
+- **Ao terminar cada tarefa:** relatório de até 5 linhas e, na última, o próximo passo e a frase que a pessoa deve usar (ex.: "Para salvar e publicar, diga **Pode subir**"). Se mudou algo visível, diga em 2 a 4 passos como testar na tela.
+- Antes de qualquer ação com efeito fora do computador (commit, push, deploy, apagar), explique em uma frase e pergunte com resposta **sim** ou **não**.
 
 ## Frases de comando
 

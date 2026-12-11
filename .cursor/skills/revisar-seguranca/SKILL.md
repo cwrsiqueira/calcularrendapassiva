@@ -22,7 +22,7 @@ Leitura e relatório. Corrige só se o usuário pedir, um achado por vez, com te
 
 ## 2. Passar pelo baseline
 
-Use [docs/padroes/02-SEGURANCA.md](../../../docs/padroes/02-SEGURANCA.md) e a seção da stack em [03-SEGURANCA-POR-STACK.md](../../../docs/padroes/03-SEGURANCA-POR-STACK.md). Para cada rota/ação/tela no escopo, responda:
+Use as seções de [docs/padroes/02-SEGURANCA.md](../../../docs/padroes/02-SEGURANCA.md) que o escopo pede (índice no topo; o projeto inteiro pede todas) e a seção da stack em [03-SEGURANCA-POR-STACK.md](../../../docs/padroes/03-SEGURANCA-POR-STACK.md). Para cada rota/ação/tela no escopo, responda:
 
 1. Exige login? Autoriza o recurso (dono/empresa/permissão) no servidor?
 2. Valida toda entrada com schema? Grava só campos de allowlist?
@@ -54,4 +54,4 @@ Tabela por gravidade:
 - **Média:** headers ausentes, CORS largo, log com dado sensível, falta de auditoria.
 - **Baixa:** melhorias.
 
-Rotule cada achado: **fato confirmado** (viu no código) ou **hipótese a validar** (depende de config que não está no repositório). Termine com as 3 primeiras correções recomendadas e atualize a matriz do `docs/SEGURANCA.md` só se o usuário pedir.
+Rotule cada achado: **fato confirmado** (viu no código) ou **hipótese a validar** (depende de config que não está no repositório). Termine com as 3 primeiras correções recomendadas. Registre os achados que não forem corrigidos agora em **Lacunas conhecidas** do `docs/SEGURANCA.md` (sem repetir os que já estão lá) e marque como "corrigida em <data>" as que deixaram de existir. A matriz "Como cumprimos o baseline" só muda se o usuário pedir.
