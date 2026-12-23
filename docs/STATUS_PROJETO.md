@@ -6,7 +6,7 @@
 
 ## Onde estamos
 
-- Em produção: sim — https://calcularrendapassiva.com — último deploy de código: `fee8061` (robô das taxas, 16/11/2026)
+- Em produção: sim — https://calcularrendapassiva.com — último deploy de código: `fb71fd0` (páginas de poupança, 23/12/2026)
 - Fase atual: máquina de vendas — Fases 1 e 2 concluídas (falta 2.4 pixel Meta); Fase 3 (conteúdo SEO) em andamento. Ver checklist no `CLAUDE.md`.
 
 ## Feito recentemente
@@ -38,13 +38,17 @@
 | P2 | 2.4 Pixel do Meta | ID do pixel (Carlos) |
 | P2 | Despublicar `calcularrendapassiva.lovable.app` | Carlos |
 | P3 | Aviso LGPD no formulário; headers de segurança | nada |
-| P2 | Depois de publicar a correção, conferir (GitHub → Actions) que o robô atualizou as taxas de dezembro | nada |
+| P1 | A partir de 24/12, conferir que o robô publicou as taxas de dezembro (commit "Taxas: atualização automática de dezembro de 2026"); entre os dias 12 e 27 a execução aparece verde mesmo se uma fonte falhar, então ler o resumo dela | nada |
+| P2 | Página de resultado: em 28 dias, 82 pessoas viram o resultado e houve 0 clique em afiliado e 0 e-mail; testar um clique real no evento e rever a página | nada |
+| P2 | Pedir indexação no Search Console das 6 páginas novas de poupança (começar por 60 e 800 mil) | Carlos |
+| P2 | Por volta de 20/01/2027: medir títulos EN (base: 55 cliques / 12.765 impressões / 0,43%) e páginas de poupança (base: 2 cliques / 3.660 impressões) | nada |
+| P3 | Informar as vendas Hotmart de out/nov/dez para fechar a revisão de 60 dias | Carlos |
 | P3 | Fase 3: artigos 3.1–3.3 e landing `/app` | nada |
 
 ## Próximo passo
 
-Conferir no Search Console se o incidente de 10/12 gerou erros de rastreamento; conferir se o robô publicou as taxas de dezembro; seguir para a Fase 3 (artigos 3.1–3.3).
+Conferir se o robô publicou as taxas de dezembro; depois investigar a página de resultado (dizer **Página de resultado**). Não criar mais páginas até a medição de 20/01/2027.
 
 ## Decisões em aberto
 
-- Nenhuma no momento.
+- Revisão de 60 dias: escalar, ajustar o ângulo ou manter. Recomendação: ajustar (foco em EN e em ganhar o clique). Falta o Carlos confirmar.

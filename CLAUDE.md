@@ -426,5 +426,5 @@ Os artigos escritos à mão **não** são regenerados — a cada mudança da Sel
 ---
 
 *Documento gerado em 13/05/2026 — sessão de planejamento estratégico completa.*
-*Última atualização: 07/11/2026 — layout claro e calculadora nova.*
+*Última atualização: 23/12/2026 — revisão de 60 dias, títulos EN e páginas de poupança.*
 *Atualizar este arquivo sempre que uma decisão importante for tomada ou uma etapa concluída.*
