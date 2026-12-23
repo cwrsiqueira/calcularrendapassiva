@@ -139,8 +139,9 @@ ${tabela(['Monthly investment', 'Time to reach ' + L, 'Total contributed'], cres
   return {
     lang: 'en',
     slug: slugEarn(v),
-    title: `How Much Does ${LT} Earn per Month? [${E.referencia.split(' ')[1]} Rates]`,
-    description: `${L} earns about ${usd(juros)}/month in a high-yield savings account and ${usd(seguro)}/month with the ${E.withdrawal}% rule. See CDs, T-bills and dividend ETFs with ${E.referencia} rates.`,
+    // "Monthly interest on" (e não "earn per month") para não aparecer em buscas de conversão de salário anual
+    title: `Monthly Interest on ${LT}: About ${usd(juros)} [${E.referencia.split(' ')[1]}]`,
+    description: `${L} earns about ${usd(juros)} a month in a high-yield savings account, ${usd(v * E.cd1y / 100 / 12)} in a 1-year CD or ${usd(seguro)} with the ${E.withdrawal}% rule. Full table, ${E.referencia} rates.`,
     h1: `How Much Does ${LT} Earn per Month?`,
     breadcrumb: `${LT} per Month`,
     meta: metaLinha(5),
@@ -200,8 +201,8 @@ ${tabela(['Monthly investment', 'Starting from $0', 'Starting with $50,000'], ap
   return {
     lang: 'en',
     slug: slugMake(v),
-    title: `How Much to Invest to Make ${L} a Month in Passive Income`,
-    description: `To make ${L} a month you need about ${usd(alvo)} with the ${E.withdrawal}% rule, or ${usd(anual / (E.hysa / 100))} in a high-yield savings account. See how long it takes with ${E.referencia} rates.`,
+    title: `How Much to Invest to Make ${L} a Month: ~${longo(alvo, true)}`,
+    description: `You need about ${longo(alvo)} (${E.withdrawal}% rule) to make ${L} a month, or ${usd(anual / (E.hysa / 100))} in high-yield savings. See how long it takes investing $500 to $5,000 a month.`,
     h1: `How Much Do I Need to Invest to Make ${L} a Month?`,
     breadcrumb: `${L} a Month`,
     meta: metaLinha(5),
@@ -258,8 +259,8 @@ ${tabela(['Goal', `Time at ${E.stockReturn}% a year`], outros)}
   return {
     lang: 'en',
     slug: slugLong(a),
-    title: `How Long to Save $1 Million Investing ${A} a Month?`,
-    description: `Investing ${A} a month at ${E.stockReturn}% a year, you reach $1 million in about ${prazo(nBase)}. See timelines at 6%, 8% and 10%, by starting age, and in today's dollars.`,
+    title: `Investing ${A} a Month: Millionaire in About ${Math.round(nBase / 12)} Years`,
+    description: `Investing ${A} a month at ${E.stockReturn}% a year, you become a millionaire in about ${prazo(nBase)}. See the 6% and 8% timelines and your age at $1 million.`,
     h1: `How Long Does It Take to Save $1 Million Investing ${A} a Month?`,
     breadcrumb: `$1 Million at ${A}/Month`,
     meta: metaLinha(5),

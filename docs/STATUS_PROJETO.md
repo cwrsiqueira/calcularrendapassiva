@@ -11,6 +11,7 @@
 
 ## Feito recentemente
 
+- 2026-12-23: títulos e descrições das 34 páginas EN programáticas reescritos (`scripts/paginas-en.js`), com o valor no título; "earn per month" saiu do título porque atraía buscas de conversão de salário. URLs e H1 iguais. Medir o CTR 28 dias depois de publicar (base: 0,43%).
 - 2026-12-23: robô das taxas — falhou em 12/12 (API do Banco Central fora do ar, HTTP 503); agora tenta todo dia do 12 ao 28 até atualizar o mês (`--se-pendente`, teste novo).
 - 2026-12-23: revisão de 60 dias (resumo no `CLAUDE.md`, seção 8): recomendação de ajustar o ângulo, com foco nas páginas em inglês.
 - 2026-12-10: **incidente** — site com aviso "conexão não é particular": o CDN da Hostinger, ligado no site antigo do plano, trocou o DNS para fora da Vercel. CDN desligado e DNS restaurado (registro em `docs/SEGURANCA.md`, DNS correto em `docs/DEPLOY.md`).

@@ -334,8 +334,8 @@ na conta "Google Ads Account", **compartilhada com calcularemprestimo.com** — 
   Meta de US$ 300/mês ainda muito distante (~0,4%). Pagamento de US$ 100,74 emitido em 21/11.
 - Não coletado: Bing Webmaster Tools (sem login) e vendas Hotmart (Carlos informar).
 - Consultas sem página própria: "60 / 800 / 600 / 40 mil e 1,5 milhão na poupança"; "monthly interest on $1.5 / 2 / 3 / 10 million"; "200 mil em fundos imobiliários".
-- Próximas tarefas de código: (0) robô das taxas falhou em 12/12 (API do BCB, série 13522, HTTP 503) — ✅ corrigido em 23/12: tenta todo dia do 12 ao 28; (1) títulos/descrições das páginas
-  EN em posição 5–10, usando "monthly interest on $X"; (2) mais valores nas séries EN "earn" e "make"; (3) poupança: 40, 60, 80, 600, 800 mil e 1,5 milhão.
+- Próximas tarefas de código: (0) robô das taxas falhou em 12/12 (API do BCB, série 13522, HTTP 503) — ✅ corrigido em 23/12: tenta todo dia do 12 ao 28; (1) ✅ títulos/descrições EN reescritos em 23/12 com a resposta no título
+  ("Monthly Interest on $X", "Millionaire in About N Years"), nas 34 páginas; antes: 55 cliques / 12.765 impressões / CTR 0,43% em 28 dias — comparar 28 dias depois de publicar; (2) mais valores nas séries EN "earn" e "make"; (3) poupança: 40, 60, 80, 600, 800 mil e 1,5 milhão.
   Não ampliar "quanto tempo", "onde investir" nem guias por enquanto.
 
 **Ações do Carlos (fora do código):**
