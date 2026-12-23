@@ -32,9 +32,9 @@ IDs públicos que ficam no HTML de propósito (não são segredo): GA4 `G-V1JD0D
 
 ## Publicação automática (robô das taxas)
 
-- `.github/workflows/atualizar-taxas.yml`: todo dia 12, 09h de Brasília, e à mão em GitHub → Actions → "Atualizar taxas" → Run workflow.
+- `.github/workflows/atualizar-taxas.yml`: do dia 12 ao 28, 09h de Brasília, até conseguir atualizar o mês (depois disso as execuções não fazem nada), e à mão em GitHub → Actions → "Atualizar taxas" → Run workflow.
 - Faz commit como `github-actions[bot]` no `master` sempre que as buscas passarem na trava (renova as datas de confirmação mesmo sem mudança de valor); a Vercel publica; depois roda o IndexNow.
-- Falhou ou travou ⇒ nada publicado; o resumo fica na própria execução (Actions). Sem issue: a calculadora mostra a data de cada taxa ao visitante.
+- Falhou ou travou ⇒ nada publicado e nova tentativa no dia seguinte; só a do dia 28 aparece como falha no GitHub; o resumo fica na própria execução (Actions). Sem issue: a calculadora mostra a data de cada taxa ao visitante.
 - O GitHub pode mandar o e-mail padrão de execução agendada que falhou; desligar em GitHub → Settings → Notifications → Actions.
 - Usa só o `GITHUB_TOKEN` da própria execução (permissão `contents: write`); nenhum segredo novo.
 

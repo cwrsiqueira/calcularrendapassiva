@@ -322,8 +322,24 @@ CRP): 525 PV, RPM US$ 0,74, US$ 0,39 — tráfego ainda pequeno; saldo da conta 
 na conta "Google Ads Account", **compartilhada com calcularemprestimo.com** — filtrar por Nome do host): ~320 sessões CRP, 175
 `clique_calcular`, 135 `resultado_gerado`, 2 `generate_lead`, **0 `clique_afiliado`**. `www.` respondia 200 em `/` e `/en/` (o redirect `/:path*` não pegava barra final) — corrigido no `vercel.json` em 16/11/2026.
 
+**Revisão de 60 dias (23/12/2026) — recomendação: AJUSTAR O ÂNGULO (foco em EN e em ganhar o clique; decisão final do Carlos):**
+- Search Console (24/11–21/12 vs 28 dias anteriores): impressões 12,5 mil → **31,7 mil**, cliques 74 → **144**, posição 9,7, CTR só 0,5%; 100 páginas indexadas,
+  32 "detectadas, não indexadas". Incidente de DNS de 10/12: queda em 11–12/12, recuperada a partir de 13/12.
+- Séries em 28 dias (cliques / impressões / posição): EN "earn per month" 27 / 8.889 / 8,4; EN "make Xk a month" 20 / 2.730 / 7,0; EN "save 1 million" 8 / 1.146 / 6,6;
+  PT "quanto rende X" 14 / 9.852 / 10,6; PT "renda de X" 18 / 2.886 / 10,5; poupança 2 / 3.660 / 14,3; "onde investir" 1 / 224 / 19,0; "quanto tempo" 0 / 151 / 7,1;
+  guias PT+EN 0 / 72. Home PT 52 / 1.661 / 8,2; home EN 2 / 626 / 11,1.
+- GA4 (só o host CRP, 25/11–22/12 vs 28/10–24/11): usuários 346 → **710**, pageviews 699 → **1.533**, `resultado_gerado` 141 → 350, `clique_loja` 8 → 2,
+  `generate_lead` 2 → 0, **`clique_afiliado` 0 → 0**. 58% das sessões são "direct" com 11% de engajamento (provável robô).
+- AdSense só CRP: ago US$ 0,17 · set 0,18 · out 0,18 · nov 0,63 · dez (até 22) **0,81** (RPM 0,83). RPM por país (16/11–22/12): **EUA US$ 3,73 × Brasil US$ 0,50** (amostra pequena).
+  Meta de US$ 300/mês ainda muito distante (~0,4%). Pagamento de US$ 100,74 emitido em 21/11.
+- Não coletado: Bing Webmaster Tools (sem login) e vendas Hotmart (Carlos informar).
+- Consultas sem página própria: "60 / 800 / 600 / 40 mil e 1,5 milhão na poupança"; "monthly interest on $1.5 / 2 / 3 / 10 million"; "200 mil em fundos imobiliários".
+- Próximas tarefas de código: (0) robô das taxas falhou em 12/12 (API do BCB, série 13522, HTTP 503) — ✅ corrigido em 23/12: tenta todo dia do 12 ao 28; (1) títulos/descrições das páginas
+  EN em posição 5–10, usando "monthly interest on $X"; (2) mais valores nas séries EN "earn" e "make"; (3) poupança: 40, 60, 80, 600, 800 mil e 1,5 milhão.
+  Não ampliar "quanto tempo", "onde investir" nem guias por enquanto.
+
 **Ações do Carlos (fora do código):**
-1. AdSense → concluir "Etapas para receber pagamentos" (dados fiscais/bancários) — o saldo está quase em US$ 100
+1. ~~AdSense → concluir "Etapas para receber pagamentos"~~ ✅ pagamento de US$ 100,74 emitido em 21/11/2026
 2. Lovable → despublicar `calcularrendapassiva.lovable.app` (precisa login no lovable.dev)
 3. Bing Webmaster Tools → importar o site do Search Console (Bing já é a maior fonte de receita)
 4. ~~Afiliados Hotmart~~ ✅ 17/10/2026 — recolocados (ver seção 11, "Afiliados")
@@ -340,7 +356,7 @@ pergunta (aporte / prazo / quanto vou ter / quanto preciso juntar), 7 investimen
 e "valores de hoje" opcionais, aviso de simulação educativa. Próximo: automação mensal das taxas (GitHub Actions, publica
 sozinha com trava de faixa) — decisão de 07/11/2026.
 
-**Rotina mensal — AUTOMÁTICA desde 07/11/2026:** `.github/workflows/atualizar-taxas.yml` roda todo dia 12 (09h de Brasília):
+**Rotina mensal — AUTOMÁTICA desde 07/11/2026:** `.github/workflows/atualizar-taxas.yml` roda do dia 12 ao 28 (09h de Brasília) até atualizar o mês:
 `scripts/atualizar-taxas.js` busca Selic/CDI/IPCA/poupança (BCB SGS), IPCA esperado (Focus), Tesouro IPCA+ (Tesouro
 Transparente), T-bill (Treasury) e CPI (BLS) → trava de faixa/salto → `npm run paginas` → testes → build → commit do
 robô no `master` (Vercel publica) → IndexNow. Se a trava barrar ou uma fonte falhar: nada é publicado e o site segue

@@ -1,6 +1,6 @@
 # Status do projeto
 
-Última atualização: 2026-12-10
+Última atualização: 2026-12-23
 
 <!-- Curto e datado. O git manda: se este arquivo divergir do git, o git está certo. Detalhe estratégico no CLAUDE.md. -->
 
@@ -11,6 +11,8 @@
 
 ## Feito recentemente
 
+- 2026-12-23: robô das taxas — falhou em 12/12 (API do Banco Central fora do ar, HTTP 503); agora tenta todo dia do 12 ao 28 até atualizar o mês (`--se-pendente`, teste novo).
+- 2026-12-23: revisão de 60 dias (resumo no `CLAUDE.md`, seção 8): recomendação de ajustar o ângulo, com foco nas páginas em inglês.
 - 2026-12-10: **incidente** — site com aviso "conexão não é particular": o CDN da Hostinger, ligado no site antigo do plano, trocou o DNS para fora da Vercel. CDN desligado e DNS restaurado (registro em `docs/SEGURANCA.md`, DNS correto em `docs/DEPLOY.md`).
 - 2026-12-10: kit de contexto atualizado para 1.5.0 (Como conversar, pedido grande em etapas, backup e ponto de volta, lacunas com situação).
 
@@ -30,17 +32,16 @@
 
 | Prioridade | Item | Depende de |
 | --- | --- | --- |
-| P1 | Concluir "Etapas para receber pagamentos" no AdSense | Carlos |
 | P2 | Remover da Hostinger o site antigo `calcularrendapassiva.com` (sobra da hospedagem antiga; foi a origem do incidente de 10/12) | Carlos confirmar |
 | P2 | 2.4 Pixel do Meta | ID do pixel (Carlos) |
 | P2 | Despublicar `calcularrendapassiva.lovable.app`; importar site no Bing Webmaster | Carlos |
 | P3 | Aviso LGPD no formulário; headers de segurança | nada |
-| P2 | Conferir em 13/12 (GitHub → Actions) que o robô das taxas de 12/12 publicou | nada |
+| P2 | Depois de publicar a correção, conferir (GitHub → Actions) que o robô atualizou as taxas de dezembro | nada |
 | P3 | Fase 3: artigos 3.1–3.3 e landing `/app` | nada |
 
 ## Próximo passo
 
-Conferir no Search Console se o incidente de 10/12 gerou erros de rastreamento; conferir o robô de 12/12; seguir para a Fase 3 (artigos 3.1–3.3).
+Conferir no Search Console se o incidente de 10/12 gerou erros de rastreamento; conferir se o robô publicou as taxas de dezembro; seguir para a Fase 3 (artigos 3.1–3.3).
 
 ## Decisões em aberto
 

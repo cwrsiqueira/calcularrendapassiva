@@ -1,5 +1,6 @@
 // Atualiza scripts/taxas.json com dados oficiais. Roda todo mês no GitHub Actions
 // (.github/workflows/atualizar-taxas.yml) e pode rodar à mão: node scripts/atualizar-taxas.js [--dry-run]
+// --se-pendente (usado no agendamento diário, do dia 12 ao 28): sai sem fazer nada se o mês já foi atualizado.
 //
 // Fontes (sem cadastro nem chave):
 //   Banco Central (SGS): Selic meta 432, CDI 4389, IPCA 12 meses 13522, poupança 195
@@ -84,6 +85,10 @@ function cpi12m(json) {
   throw new Error('CPI do ano anterior não encontrado');
 }
 
+// O mês está resolvido quando houve gravação do dia 12 em diante (antes disso o IPCA do mês pode não ter saído)
+const DIA_INICIO = '12';
+const jaAtualizado = (dataISO, hojeISO) => String(dataISO || '') >= hojeISO.slice(0, 8) + DIA_INICIO;
+
 const pegar = (obj, chave) => chave.split('.').reduce((o, k) => (o ? o[k] : undefined), obj);
 const pôr = (obj, chave, v) => { const ks = chave.split('.'); const ult = ks.pop(); ks.reduce((o, k) => o[k], obj)[ult] = v; };
 
@@ -136,6 +141,11 @@ async function main() {
   const hoje = new Date();
   const hojeISO = hoje.toISOString().slice(0, 10);
   const antigo = JSON.parse(fs.readFileSync(ARQ, 'utf8'));
+  if (process.argv.includes('--se-pendente') && jaAtualizado(antigo.dataISO, hojeISO)) {
+    console.log(`Taxas deste mês já atualizadas em ${antigo.dataISO}; nada a fazer.`);
+    saida({ mudou: 'false', resumo: `já atualizadas em ${antigo.dataISO}` });
+    return;
+  }
   const novos = {};
   const datas = {};
   const avisos = [];
@@ -214,4 +224,4 @@ if (require.main === module) {
   main().catch(e => { console.error('FALHA ao buscar fonte obrigatória:', e.message); process.exit(1); });
 }
 
-module.exports = { ultimoSGS, taxaIpcaMais, tbill13, cpi12m, validar, referencias, mediana, REGRAS };
+module.exports = { ultimoSGS, taxaIpcaMais, tbill13, cpi12m, jaAtualizado, validar, referencias, mediana, REGRAS };

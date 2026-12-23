@@ -7,7 +7,10 @@ name: Atualizar taxas
 
 on:
   schedule:
-    - cron: '0 12 12 * *'   # todo dia 12, 09h de Brasília (o IPCA sai por volta do dia 10)
+    # Do dia 12 ao 28, 09h de Brasília (o IPCA sai por volta do dia 10). Depois que o mês é atualizado,
+    # as execuções seguintes não fazem nada; se uma fonte estiver fora do ar, tenta de novo no dia seguinte.
+    - cron: '0 12 12-27 * *'
+    - cron: '0 12 28 * *'   # última tentativa do mês: só esta aparece como falha
   workflow_dispatch: {}     # permite rodar à mão em Actions → Atualizar taxas → Run workflow
 
 permissions:
@@ -33,7 +36,9 @@ jobs:
 
       - name: Buscar taxas (com trava)
         id: taxas
-        run: node scripts/atualizar-taxas.js
+        # Falha entre os dias 12 e 27 não derruba a execução: há nova tentativa no dia seguinte
+        continue-on-error: ${{ github.event.schedule == '0 12 12-27 * *' }}
+        run: node scripts/atualizar-taxas.js ${{ github.event_name == 'schedule' && '--se-pendente' || '' }}
 
       - name: Regenerar páginas, testar e montar
         if: steps.taxas.outputs.mudou == 'true'

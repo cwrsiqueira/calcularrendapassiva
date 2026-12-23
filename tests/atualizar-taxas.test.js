@@ -53,6 +53,14 @@ test('CPI: mês do ano anterior sem coleta ("-") recua para o último mês compa
   assert.deepEqual(A.cpi12m(json), { v: 3.7, d: '2026-09' });
 });
 
+test('novas tentativas: só pula se o mês já foi atualizado do dia 12 em diante', () => {
+  assert.equal(A.jaAtualizado('2026-11-12', '2026-12-13'), false); // mês anterior
+  assert.equal(A.jaAtualizado('2026-12-07', '2026-12-13'), false); // rodada manual antes do IPCA
+  assert.equal(A.jaAtualizado('2026-12-13', '2026-12-14'), true);
+  assert.equal(A.jaAtualizado('2026-12-28', '2027-01-12'), false); // virada de ano
+  assert.equal(A.jaAtualizado(undefined, '2026-12-13'), false);
+});
+
 test('trava: valores normais passam', () => {
   assert.deepEqual(A.validar({ selic: 13.25, cdi: 13.15, ipca12m: 4.4, poupancaMensal: 0.66, 'en.tbill': 4.0 }, taxas), []);
 });

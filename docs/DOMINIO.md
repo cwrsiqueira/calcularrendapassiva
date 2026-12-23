@@ -20,7 +20,7 @@ Decisões de negócio (monetização, preço do PRO, AdSense, afiliados) estão 
 
 | Entidade | Fonte da verdade | Quem cria/altera |
 | --- | --- | --- |
-| Taxas de referência (Selic, CDI, poupança, IPCA, IR, yields, Tesouro IPCA+, custódia) | `scripts/taxas.json` → build gera `/dados/taxas.json` (lido pela calculadora) | robô mensal (`.github/workflows/atualizar-taxas.yml`, dia 12) grava valor + `atualizadoEm`; estimativas sem fonte automática ficam fixas com `revisadoEm` (o visitante ajusta na calculadora) |
+| Taxas de referência (Selic, CDI, poupança, IPCA, IR, yields, Tesouro IPCA+, custódia) | `scripts/taxas.json` → build gera `/dados/taxas.json` (lido pela calculadora) | robô mensal (`.github/workflows/atualizar-taxas.yml`, a partir do dia 12, com novas tentativas até o 28) grava valor + `atualizadoEm`; estimativas sem fonte automática ficam fixas com `revisadoEm` (o visitante ajusta na calculadora) |
 | Links de afiliado | `js/afiliados.js` | dono |
 | Assinantes de e-mail | Brevo, listas 11 (PT) e 12 (EN) | visitante pelo formulário; IA não mexe |
 | Preço do PRO | lojas (Google Play / App Store) | dono |
@@ -51,7 +51,7 @@ Decisões de negócio (monetização, preço do PRO, AdSense, afiliados) estão 
 10. **[fato]** CDB 100% do CDI e Tesouro Selic com IR de 15% (aplicações acima de 2 anos); poupança, LCI/LCA, FIIs e ações de dividendos isentos. LCI/LCA = 90% do CDI. (`scripts/paginas.js:39-48`)
 11. **[fato]** FIIs (10% a.a.) e ações (7% a.a.) usam dividend yield médio estimado, com aviso de que não é garantia. (`scripts/taxas.json`, `scripts/paginas.js:61`)
 12. **[fato]** Cenários de acumulação usam a taxa **real** (acima do IPCA) do CDB líquido. (`scripts/paginas.js:52`)
-13. **[fato]** Taxas atualizadas todo mês por robô (dia 12): Selic, CDI, IPCA 12m, poupança, IPCA esperado (Focus), Tesouro IPCA+, T-bill e CPI. Trava: valor fora da faixa ou salto grande ⇒ nada publicado (o site segue com as taxas anteriores e mostra a data delas) (`scripts/atualizar-taxas.js`, testes em `tests/atualizar-taxas.test.js`). A calculadora usa o IPCA esperado (Focus) como inflação; as páginas geradas usam o IPCA 12 meses. Artigos manuais são corrigidos à mão.
+13. **[fato]** Taxas atualizadas todo mês por robô (a partir do dia 12, com novas tentativas diárias até o 28): Selic, CDI, IPCA 12m, poupança, IPCA esperado (Focus), Tesouro IPCA+, T-bill e CPI. Trava: valor fora da faixa ou salto grande ⇒ nada publicado (o site segue com as taxas anteriores e mostra a data delas) (`scripts/atualizar-taxas.js`, testes em `tests/atualizar-taxas.test.js`). A calculadora usa o IPCA esperado (Focus) como inflação; as páginas geradas usam o IPCA 12 meses. Artigos manuais são corrigidos à mão.
 
 ### Captura de e-mail (`api/subscribe.js`, `js/email.js`)
 
