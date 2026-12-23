@@ -332,16 +332,18 @@ na conta "Google Ads Account", **compartilhada com calcularemprestimo.com** — 
   `generate_lead` 2 → 0, **`clique_afiliado` 0 → 0**. 58% das sessões são "direct" com 11% de engajamento (provável robô).
 - AdSense só CRP: ago US$ 0,17 · set 0,18 · out 0,18 · nov 0,63 · dez (até 22) **0,81** (RPM 0,83). RPM por país (16/11–22/12): **EUA US$ 3,73 × Brasil US$ 0,50** (amostra pequena).
   Meta de US$ 300/mês ainda muito distante (~0,4%). Pagamento de US$ 100,74 emitido em 21/11.
-- Não coletado: Bing Webmaster Tools (sem login) e vendas Hotmart (Carlos informar).
+- Bing Webmaster Tools (lido em 23/12): 225 cliques / 11,1 mil impressões / CTR 2,03% desde 11/10; nos 28 dias até 20/12, 135 cliques com 6,5 mil impressões (o Google teve 144 com 31,7 mil).
+  "200 mil na poupança": CTR 18% na posição 2,6. Sitemap ok (138 URLs). Único alerta: título longo em `/en/articles/best-dividend-etfs` (corrigido em 23/12).
+- Não coletado: vendas Hotmart (Carlos informar).
 - Consultas sem página própria: "60 / 800 / 600 / 40 mil e 1,5 milhão na poupança"; "monthly interest on $1.5 / 2 / 3 / 10 million"; "200 mil em fundos imobiliários".
 - Próximas tarefas de código: (0) robô das taxas falhou em 12/12 (API do BCB, série 13522, HTTP 503) — ✅ corrigido em 23/12: tenta todo dia do 12 ao 28; (1) ✅ títulos/descrições EN reescritos em 23/12 com a resposta no título
-  ("Monthly Interest on $X", "Millionaire in About N Years"), nas 34 páginas; antes: 55 cliques / 12.765 impressões / CTR 0,43% em 28 dias — comparar 28 dias depois de publicar; (2) mais valores nas séries EN "earn" e "make"; (3) poupança: 40, 60, 80, 600, 800 mil e 1,5 milhão.
+  ("Monthly Interest on $X", "Millionaire in About N Years"), nas 34 páginas; antes: 55 cliques / 12.765 impressões / CTR 0,43% em 28 dias — comparar 28 dias depois de publicar; (2) mais valores nas séries EN "earn" e "make"; (3) ✅ poupança: 40, 60, 80, 600, 800 mil e 1,5 milhão criadas em 23/12.
   Não ampliar "quanto tempo", "onde investir" nem guias por enquanto.
 
 **Ações do Carlos (fora do código):**
 1. ~~AdSense → concluir "Etapas para receber pagamentos"~~ ✅ pagamento de US$ 100,74 emitido em 21/11/2026
 2. Lovable → despublicar `calcularrendapassiva.lovable.app` (precisa login no lovable.dev)
-3. Bing Webmaster Tools → importar o site do Search Console (Bing já é a maior fonte de receita)
+3. ~~Bing Webmaster Tools → importar o site do Search Console~~ ✅ site ativo no Bing, com sitemap lido
 4. ~~Afiliados Hotmart~~ ✅ 17/10/2026 — recolocados (ver seção 11, "Afiliados")
 
 **Próximas tarefas de código para o Claude:**

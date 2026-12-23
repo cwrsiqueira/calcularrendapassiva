@@ -156,7 +156,7 @@ ${callout(`Simule quanto R$ ${L} rendem com o seu prazo e seus aportes.`)}
             <h2>R$ ${L} na Poupança</h2>
             <p>A poupança é isenta de IR e rende ${pct(T.poupancaMensal / 100)} ao mês com a Selic acima de 8,5% a.a. (0,5% + TR):</p>
             <p><code>R$ ${nf0.format(v)} × ${pct(T.poupancaMensal / 100)} = ${brl(v * byId.poupanca.m)}/mês</code></p>
-            <p>É o menor rendimento da lista. A mesma quantia em uma LCI/LCA, também isenta, renderia ${brl(v * byId.lci.liq - v * byId.poupanca.m)} a mais todo mês.</p>
+            <p>É o menor rendimento da lista. A mesma quantia em uma LCI/LCA, também isenta, renderia ${brl(v * byId.lci.liq - v * byId.poupanca.m)} a mais todo mês.${POUPANCA.includes(v) ? ` Veja em detalhe <a href="/${slugPoup(v)}">quanto rende R$ ${L} na poupança</a>.` : ''}</p>
 
             <h2>R$ ${L} no CDB ou Tesouro Selic</h2>
             <p>Com o CDI em ${pct(T.cdi / 100)} ao ano, um CDB 100% do CDI rende cerca de <strong>${brl(v * byId.cdb.m)} brutos por mês</strong>. Descontando o IR de ${T.irLongoPrazo}% (aplicações acima de 2 anos), sobram <strong>${brl(v * byId.cdb.liq)} líquidos</strong>.</p>
@@ -315,8 +315,9 @@ ${tabela(['Aporte', `Meta ${brl(pReal)} (${pct(anualDe(realCdb), 1)} real)`, `Re
 
 // ---------- página: quanto rende X na poupança ----------
 // Consultas do Search Console (out/2026): "quanto rende 500 mil na poupança", "200 mil na poupança rende quanto por mês"…
-const POUPANCA = [100e3, 200e3, 300e3, 500e3, 1e6];
-const slugPoup = v => `artigos/quanto-rende-${v >= 1e6 ? '1-milhao' : v / 1000 + '-mil'}-na-poupanca`;
+// Dez/2026: 40, 60, 80, 600, 800 mil e 1,5 milhão (buscas que caíam nas páginas gerais "quanto rende X por mês")
+const POUPANCA = [40e3, 60e3, 80e3, 100e3, 200e3, 300e3, 500e3, 600e3, 800e3, 1e6, 1.5e6]; // em ordem crescente
+const slugPoup = v => `artigos/quanto-rende-${v === 1.5e6 ? '1-milhao-e-meio' : v === 1e6 ? '1-milhao' : v / 1000 + '-mil'}-na-poupanca`;
 
 function paginaPoupanca(v) {
   const L = rotulo(v);
@@ -331,11 +332,12 @@ function paginaPoupanca(v) {
   const faq = [
     { q: `Quanto rende R$ ${L} na poupança por mês?`, a: `Com a poupança rendendo ${pct(p.m)} ao mês (${T.referencia}), R$ ${L} rendem cerca de ${brl(mes)} por mês, isentos de Imposto de Renda.` },
     { q: `Quanto rende R$ ${L} na poupança por ano?`, a: `Em 12 meses, com os rendimentos reinvestidos, R$ ${L} rendem cerca de ${brl(v * (Math.pow(1 + p.m, 12) - 1))} na poupança.` },
+    { q: `Quanto rende R$ ${L} na poupança da Caixa?`, a: `O mesmo que em qualquer outro banco: cerca de ${brl(mes)} por mês. A regra de rendimento da poupança é definida em lei e vale igual para Caixa, Banco do Brasil, Itaú, Bradesco e os demais.` },
     { q: `Vale a pena deixar R$ ${L} na poupança?`, a: `Para reserva de emergência, a poupança funciona, mas rende menos que as alternativas seguras. Uma LCI/LCA de ${T.lciPercentCdi}% do CDI, também isenta de IR, renderia cerca de ${brl(perdaAno)} a mais em um ano, e o Tesouro Selic tem liquidez diária com rendimento maior.` },
     { q: `A poupança perde para a inflação?`, a: `Com o IPCA em ${pct(T.ipca12m / 100)} em 12 meses, o ganho real da poupança é de cerca de ${pct(anualDe(realPoup))} ao ano — ${realPoup > 0 ? 'positivo, mas pequeno' : 'negativo, ou seja, o dinheiro perde poder de compra'}.` },
   ];
 
-  const rel = POUPANCA.filter(x => x !== v).slice(0, 3).map(x => ({ href: '/' + slugPoup(x), title: `Quanto rende R$ ${rotulo(x)} na poupança` }));
+  const rel = vizinhos(POUPANCA, v).map(x => ({ href: '/' + slugPoup(x), title: `Quanto rende R$ ${rotulo(x)} na poupança` }));
   rel.push({ href: '/' + slugRende(v), title: `Quanto rende R$ ${L} por mês em todos os investimentos` });
   if (ONDE.includes(v)) rel.push({ href: '/' + slugOnde(v), title: `Onde investir R$ ${L}` });
   rel.push(GUIAS.cdbTesouro);
@@ -352,7 +354,7 @@ ${callout(`Simule R$ ${L} com aportes mensais e veja o resultado em anos.`)}
             <h2>Poupança x LCI/LCA x CDB com R$ ${L}</h2>
             <p>Rendimento acumulado (líquido de IR) com os juros reinvestidos:</p>
 ${tabela(['Prazo', 'Poupança', `LCI/LCA ${T.lciPercentCdi}% CDI`, 'CDB 100% CDI'], linhas)}
-            <p>Só no primeiro ano, trocar a poupança por uma LCI/LCA renderia cerca de <strong>${brl(perdaAno)} a mais</strong> — com a mesma isenção de IR e a mesma garantia do FGC${v > 250000 ? ' (até R$ 250 mil por instituição: com R$ ' + L + ', divida entre bancos diferentes)' : ''}.</p>
+            <p>Só no primeiro ano, trocar a poupança por uma LCI/LCA renderia cerca de <strong>${brl(perdaAno)} a mais</strong> — com a mesma isenção de IR e a mesma garantia do FGC${v > 250000 ? ' (até R$ 250 mil por instituição: com R$ ' + L + ', divida entre bancos diferentes' + (v > 1e6 ? '; como o FGC também tem teto total de R$ 1 milhão por CPF a cada 4 anos, o que passar disso fica sem essa cobertura' : '') + ')' : ''}.</p>
 
             <h2>Quando a Poupança Ainda Faz Sentido</h2>
             <ul>

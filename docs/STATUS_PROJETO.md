@@ -11,6 +11,7 @@
 
 ## Feito recentemente
 
+- 2026-12-23: 6 páginas novas de poupança (40, 60, 80, 600, 800 mil e 1,5 milhão), com links das páginas "quanto rende X por mês"; pergunta "na poupança da Caixa" em toda a série; título longo de `best-dividend-etfs` encurtado (alerta do Bing).
 - 2026-12-23: títulos e descrições das 34 páginas EN programáticas reescritos (`scripts/paginas-en.js`), com o valor no título; "earn per month" saiu do título porque atraía buscas de conversão de salário. URLs e H1 iguais. Medir o CTR 28 dias depois de publicar (base: 0,43%).
 - 2026-12-23: robô das taxas — falhou em 12/12 (API do Banco Central fora do ar, HTTP 503); agora tenta todo dia do 12 ao 28 até atualizar o mês (`--se-pendente`, teste novo).
 - 2026-12-23: revisão de 60 dias (resumo no `CLAUDE.md`, seção 8): recomendação de ajustar o ângulo, com foco nas páginas em inglês.
@@ -35,7 +36,7 @@
 | --- | --- | --- |
 | P2 | Remover da Hostinger o site antigo `calcularrendapassiva.com` (sobra da hospedagem antiga; foi a origem do incidente de 10/12) | Carlos confirmar |
 | P2 | 2.4 Pixel do Meta | ID do pixel (Carlos) |
-| P2 | Despublicar `calcularrendapassiva.lovable.app`; importar site no Bing Webmaster | Carlos |
+| P2 | Despublicar `calcularrendapassiva.lovable.app` | Carlos |
 | P3 | Aviso LGPD no formulário; headers de segurança | nada |
 | P2 | Depois de publicar a correção, conferir (GitHub → Actions) que o robô atualizou as taxas de dezembro | nada |
 | P3 | Fase 3: artigos 3.1–3.3 e landing `/app` | nada |
